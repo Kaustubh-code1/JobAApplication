@@ -1,13 +1,12 @@
 # Hello
 from tkinter import *
 from tkinter import ttk
+from tkinter import messagebox
 
 win = Tk()
 win.geometry("650x750")
 win.title("Job application")
 win.config(bg = "#e8def8")
-
-
 
 def reviewinfo():
     name = str(en1.get())
@@ -19,7 +18,38 @@ def reviewinfo():
     hob4 = str(var3o.get())
     add = str(en2.get("1.0", "end"))
 
-    lb8.config(text = f"Your name is {name}, you are a {gen}, you are from {coun}, your hobbies- {hob1}, {hob2}, {hob3}, and {hob4}. You live at {add}. Thank you for submitting, we will respond shortly.")
+    namel.config(text = f" {name1} ")
+    genl.config(text = f" {gender} ")
+    counl.config(text = f" {country} ")
+    agel.config(text = f" {age} ")
+    addl.config(text = f" {address} ")
+
+def AFAR():
+    global name1,gender,country,age,address
+
+    name1 = en1.get().strip()
+    gender = var.get().strip()
+    country = cb.get().strip()
+    age = sp.get().strip()
+    address = en2.get("1.0", END).strip()
+
+    if not name1 or not gender or not country or not age or not address:
+        messagebox.showerror("Error", "All fields are mandatory, please enter correctly!")
+    else:
+        messagebox.showinfo("Success", "Form submitted, we will get back to you shortly.")
+        reviewinfo()
+        en1.delete(0,END)
+        en2.delete("1.0",END)
+        var.set("")
+        cb.set("Select Country")
+        var3m.set(" ")
+        var3o.set(" ")
+        var3c.set(" ")
+        var3C.set(" ")
+
+        var4.set("18")       
+
+
 
 
 
@@ -29,16 +59,18 @@ lb1.pack()
 lb2 = Label(win, text= "All fields are mandatory.", bg = "#e8def8",font = ("calibri", 11, "italic"))
 lb2.pack()
 
-fl4 = Label(win, text = " ", bg = "#e8def8")
-fl4.pack()
+
 
 lb3 = Label(win, text = "Name:", bg = "#e8def8", font = ("Calibri", 10))
 lb3.pack()
 en1 = Entry(win)
 en1.pack()
 
-fl3 = Label(win, text = " ", bg = "#e8def8")
-fl3.pack()
+namel = Label(win, text = " ", bg = "#e8def8")
+namel.pack(pady = 10)
+
+
+
 
 lb4 = Label(win, text = "Gender:", bg = "#e8def8", font = ("Calibri", 10))
 lb4.pack()
@@ -50,8 +82,9 @@ for i in glist:
     radio.pack()
     radio.deselect()
 
-fl2 = Label(win, text = " ", bg = "#e8def8")
-fl2.pack()
+genl = Label(win, text = " ", bg = "#e8def8")
+genl.pack(pady = 10)
+
 
 lb5 = Label(win, text = "Country:", bg = "#e8def8", font = ("Calibri", 10))
 lb5.pack()
@@ -61,8 +94,8 @@ cb = ttk.Combobox(win, values= clist, textvariable=var2)
 cb.set("Select Country")
 cb.pack()
 
-fl1 = Label(win, text = " ", bg = "#e8def8")
-fl1.pack()
+counl = Label(win, text = " ", bg = "#e8def8")
+counl.pack(pady = 10)
 
 
 lb6 = Label(win, text = "Hobbies:", bg = "#e8def8", font = ("Calibri", 10))
@@ -86,8 +119,6 @@ cb4.deselect()
 cb4.pack()
 
 
-fl6 = Label(win, text = " ", bg = "#e8def8")
-fl6.pack()
 
 lb6 = Label(win, text = "Age:", bg = "#e8def8", font = ("Calibri", 10))
 lb6.pack()
@@ -95,21 +126,23 @@ var4 = IntVar()
 sp = Spinbox(win, from_=18, to=122, wrap=True, textvariable = var4)
 sp.pack()
 
-fl7 = Label(win, text = " ", bg = "#e8def8")
-fl7.pack()
+agel = Label(win, text = " ", bg = "#e8def8")
+agel.pack(pady = 10)
+
+
 
 lb7 = Label(win, text = "Address:", bg = "#e8def8", font = ("Calibri", 10))
 lb7.pack()
 en2 = Text(win, bd = 3, bg = "#d0e7f9", height = 2, width = 40)
 en2.pack()
 
-fl8 = Label(win, text = " ", bg = "#e8def8")
-fl8.pack()
+addl = Label(win, text = " ", bg = "#e8def8")
+addl.pack(pady = 10)
 
-b = Button(win, text = "Submit", font = ("Arial", 12, "bold"), bg = "#dff5d8", command = reviewinfo)
+
+b = Button(win, text = "Submit", font = ("Arial", 12, "bold"), bg = "#dff5d8", command = AFAR)
 b.pack()
 
-lb8 = Label(win, text = " ", bg = "#e8def8", font = ("Calibri", 10))
-lb8.pack()
+
 
 win.mainloop()
